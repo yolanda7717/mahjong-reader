@@ -25,7 +25,7 @@ final class MahjongRecognizer {
     }
 
     /// 对单张牌块分类，返回 (牌名, 置信度)。
-    func classify tile(_ image: UIImage) -> (String, Float)? {
+    func classify(_ image: UIImage) -> (String, Float)? {
         guard let rgb = image.to96RGBFloat() else { return nil }
         guard let arr = try? MLMultiArray(shape: [1, 3, 96, 96], dataType: .float32) else { return nil }
         let p = arr.dataPointer.assumingMemoryBound(to: Float.self)
