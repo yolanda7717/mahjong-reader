@@ -1,0 +1,45 @@
+name: MahjongReader
+
+options:
+  bundleIdPrefix: com.mahjongreader
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "16"
+
+settings:
+  MARKETING_VERSION: "0.1.0"
+  CURRENT_PROJECT_VERSION: "1"
+  SWIFT_VERSION: "5.10"
+  TARGETED_DEVICE_FAMILY: "1,2"
+  IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+  CODE_SIGN_STYLE: Manual
+  DEVELOPMENT_TEAM: ""
+  CODE_SIGN_IDENTITY: "iPhone Developer"
+  PROVISIONING_PROFILE_SPECIFIER: ""
+
+targets:
+  MahjongReader:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        type: group
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.mahjongreader.app
+      INFOPLIST_FILE: Sources/Info.plist
+      PRODUCT_NAME: MahjongReader
+      DISPLAY_NAME: 麻将读牌
+      CODE_SIGN_ENTITLEMENTS: Sources/MahjongReader.entitlements
+    entitlements:
+      entitlements:
+        com.apple.security.application-groups:
+          - group.com.mahjongreader.shared
+
+schemes:
+  MahjongReader:
+    build:
+      targets:
+        MahjongReader: [build, run, test, profile, analyze, archive]
+    archive:
+      archiveAction:
+        revealArchiveInOrganizer: false

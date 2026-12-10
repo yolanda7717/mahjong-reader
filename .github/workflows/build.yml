@@ -1,0 +1,57 @@
+name: Build Mahjong Reader IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    # GitHub 官方托管 Mac，公开仓库免费，自带 Xcode
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: List schemes
+        run: xcodebuild -list -project MahjongReader.xcodeproj
+
+      - name: Build (unsigned, for simulator-free IPA validation)
+        run: |
+          xcodebuild \
+            -project MahjongReader.xcodeproj \
+            -scheme MahjongReader \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            clean build
+
+      - name: Package IPA (unsigned)
+        run: |
+          APP=$(find build/Build/Products -name 'MahjongReader.app' -type d | head -1)
+          echo "APP=$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry MahjongReader-unsigned.ipa Payload
+          ls -lh MahjongReader-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MahjongReader-unsigned
+          path: MahjongReader-unsigned.ipa
+          retention-days: 90
