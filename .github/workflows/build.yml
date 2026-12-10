@@ -9,10 +9,10 @@ on:
 
 jobs:
   build:
-    # GitHub 官方托管 Mac（Intel 款），公开仓库免费，自带 Xcode
-    # 注意：macos-14 是 ARM64，部分账号报 "macos-14-arm64-us-default is not supported"，
-    # 改用 Intel 的 macos-13，兼容性更广
-    runs-on: macos-13
+    # GitHub 官方托管 Mac（Apple Silicon），公开仓库免费，自带 Xcode
+    # macos-13 已于 2025-12-04 退役、macos-14 于 2026-11-02 退役；
+    # 用 macos-latest（当前指向 macos-26 arm64），否则任务永远 queued 不报错。
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
