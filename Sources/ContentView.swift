@@ -59,10 +59,28 @@ struct ContentView: View {
 
                 // 识别按钮
                 Button {
+                    guard let img = selectedImage else { return }
                     isBusy = true
-                    // 地基验证阶段：识别逻辑留空，仅验证编译与交互
-                    result = "编译验证版：识别逻辑将在下一步接入"
-                    isBusy = false
+                    result = "识别中…"
+                    Task.detached(priority: .userInitiated) {
+                        let r: String
+                        do {
+                            let rec = (try? MahjongRecognizer()) ?? MahjongRecognizer()
+                            let tiles = rec.recognizeHand(from: img)
+                            if tiles.isEmpty {
+                                r = "没识别到手牌，换张清晰的截图试试"
+                            } else {
+                                let names = tiles.map { $0.0 + ($0.1 < 0.6 ? "?" : "") }.joined(separator: " ")
+                                r = "手牌：\(names)\n共 \(tiles.count) 张"
+                            }
+                        } catch {
+                            r = "识别失败：\(error.localizedDescription)"
+                        }
+                        await MainActor.run {
+                            self.result = r
+                            self.isBusy = false
+                        }
+                    }
                 } label: {
                     if isBusy {
                         ProgressView()

@@ -3,7 +3,7 @@ name: MahjongReader
 options:
   bundleIdPrefix: com.mahjongreader
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "16.0"
   xcodeVersion: "16"
 
 settings:
@@ -11,7 +11,7 @@ settings:
   CURRENT_PROJECT_VERSION: "1"
   SWIFT_VERSION: "5.10"
   TARGETED_DEVICE_FAMILY: "1,2"
-  IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+  IPHONEOS_DEPLOYMENT_TARGET: "16.0"
   CODE_SIGN_STYLE: Manual
   DEVELOPMENT_TEAM: ""
   CODE_SIGN_IDENTITY: "iPhone Developer"
@@ -24,6 +24,12 @@ targets:
     sources:
       - path: Sources
         type: group
+      - path: CoreMLModels/UnifiedCls27.mlpackage
+        type: file
+      - path: CoreMLModels/RiverSlotCls.mlpackage
+        type: file
+      - path: CoreMLModels/UnifiedCls27.classes.txt
+        type: file
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.mahjongreader.app
       INFOPLIST_FILE: Sources/Info.plist
