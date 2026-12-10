@@ -62,10 +62,10 @@ struct ContentView: View {
                     guard let img = selectedImage else { return }
                     isBusy = true
                     result = "识别中…"
-                    Task.detached(priority: .userInitiated) {
+                    Task.detached(priority: .userInitiated) { [weak self] in
                         let r: String
                         do {
-                            let rec = (try? MahjongRecognizer()) ?? MahjongRecognizer()
+                            let rec = try MahjongRecognizer()
                             let tiles = rec.recognizeHand(from: img)
                             if tiles.isEmpty {
                                 r = "没识别到手牌，换张清晰的截图试试"
@@ -77,8 +77,8 @@ struct ContentView: View {
                             r = "识别失败：\(error.localizedDescription)"
                         }
                         await MainActor.run {
-                            self.result = r
-                            self.isBusy = false
+                            self?.result = r
+                            self?.isBusy = false
                         }
                     }
                 } label: {
