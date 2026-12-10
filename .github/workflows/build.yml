@@ -9,8 +9,10 @@ on:
 
 jobs:
   build:
-    # GitHub 官方托管 Mac，公开仓库免费，自带 Xcode
-    runs-on: macos-14
+    # GitHub 官方托管 Mac（Intel 款），公开仓库免费，自带 Xcode
+    # 注意：macos-14 是 ARM64，部分账号报 "macos-14-arm64-us-default is not supported"，
+    # 改用 Intel 的 macos-13，兼容性更广
+    runs-on: macos-13
     timeout-minutes: 30
     steps:
       - name: Checkout
