@@ -37,9 +37,7 @@ targets:
       DISPLAY_NAME: 麻将读牌
       CODE_SIGN_ENTITLEMENTS: Sources/MahjongReader.entitlements
     entitlements:
-      entitlements:
-        com.apple.security.application-groups:
-          - group.com.mahjongreader.shared
+      path: Sources/MahjongReader.entitlements
 
 schemes:
   MahjongReader:
